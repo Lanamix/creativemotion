@@ -1,0 +1,455 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #080d1c;
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    transition: background 0.6s ease;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 1050px;
+    text-align: center;
+}
+
+h1 {
+    color: #55eaff;
+    font-size: 42px;
+    letter-spacing: 5px;
+
+    text-shadow: 0 0 15px #55eaff;
+}
+
+.descripcion {
+    color: #b9c8e8;
+    margin-bottom: 25px;
+}
+
+/* ÁREA DEL JUEGO */
+
+.zona-juego {
+    position: relative;
+    width: min(95vw, 850px);
+    margin: 0 auto;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    background: #101a32;
+
+    border: 3px solid #55eaff;
+    border-radius: 10px;
+
+    box-shadow: 0 0 20px #087caa;
+
+    transition: border-color 0.6s ease,
+                box-shadow 0.6s ease;
+}
+
+/* PANEL INFERIOR */
+
+.panel-inferior {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 40px;
+
+    width: 100%;
+    margin-top: 25px;
+}
+
+/* CONTROLES */
+
+.controles {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 15px;
+
+    width: 220px;
+    flex-shrink: 0;
+}
+
+.controles h2,
+.panel-informacion h2 {
+    color: #55eaff;
+    font-size: 18px;
+    letter-spacing: 2px;
+
+    text-shadow: 0 0 10px #55eaff;
+
+    margin-top: 0;
+}
+
+/* INFORMACIÓN */
+
+.panel-informacion {
+    flex: 1;
+    min-width: 0;
+}
+
+.informacion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+    text-align: left;
+
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.secundaria {
+    margin-top: 25px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+/* COLORES DE ESTADÍSTICAS */
+
+#puntos,
+#temporizador,
+#monedas {
+    color: #55eaff;
+}
+
+#vidas {
+    color: #ff4f75;
+}
+
+#nivel {
+    color: #c28aff;
+}
+
+#estado {
+    color: #f5d76e;
+}
+
+#temporizador.alerta {
+    color: #ff4f75;
+    text-shadow: 0 0 12px #ff4f75;
+}
+
+/* BOTONES */
+
+button {
+    width: 100%;
+
+    padding: 12px 20px;
+
+    background: #142b50;
+    color: #55eaff;
+
+    border: 2px solid #55eaff;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #55eaff;
+    color: #080d1c;
+
+    box-shadow: 0 0 15px #55eaff;
+}
+
+button[hidden] {
+    display: none;
+}
+
+/* GAME OVER */
+
+.pantalla-game-over {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(5, 8, 20, 0.94);
+
+    border: 3px solid #ff4f75;
+    border-radius: 10px;
+
+    box-shadow: 0 0 30px #ff174f;
+
+    z-index: 20;
+}
+
+.pantalla-game-over[hidden] {
+    display: none;
+}
+
+.contenido-game-over {
+    text-align: center;
+    padding: 20px;
+
+    animation: aparecer 0.5s ease;
+}
+
+.contenido-game-over h2 {
+    color: #ff4f75;
+
+    font-size: clamp(30px, 7vw, 55px);
+
+    text-shadow:
+        0 0 10px #ff174f,
+        0 0 25px #ff174f;
+}
+
+.contenido-game-over p {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.contenido-game-over button {
+    background: #ff4f75;
+    color: white;
+    border: 2px solid #ff91a9;
+}
+
+.contenido-game-over button:hover {
+    background: white;
+    color: #ff174f;
+    box-shadow: 0 0 20px #ff174f;
+}
+
+/* TRANSICIÓN ENTRE NIVELES */
+
+.transicion-nivel {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background: rgba(5, 8, 20, 0.97);
+    border-radius: 10px;
+
+    z-index: 15;
+}
+
+.transicion-nivel[hidden] {
+    display: none;
+}
+
+.agujero {
+    position: absolute;
+
+    width: 120px;
+    height: 70px;
+
+    bottom: 30px;
+
+    background: #02040b;
+
+    border: 5px solid #55eaff;
+    border-radius: 50%;
+
+    box-shadow: 0 0 15px #55eaff,
+                inset 0 0 20px #000;
+}
+
+.raton-transicion {
+    position: absolute;
+
+    font-size: 45px;
+
+    bottom: 65px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 2;
+}
+
+.transicion-nivel h2 {
+    position: absolute;
+    top: 30px;
+
+    color: #55eaff;
+
+    font-size: clamp(20px, 5vw, 35px);
+
+    text-shadow: 0 0 15px #55eaff;
+}
+
+.entrar-agujero {
+    animation: entrarAgujero 1.5s ease-in forwards;
+}
+
+@keyframes entrarAgujero {
+
+    0% {
+        bottom: 65px;
+        transform: translateX(-50%) scale(1);
+    }
+
+    60% {
+        bottom: 30px;
+        transform: translateX(-50%) scale(0.7);
+    }
+
+    100% {
+        bottom: 20px;
+        transform: translateX(-50%) scale(0);
+    }
+
+}
+
+.salir-agujero {
+    animation: salirAgujero 1.5s ease-out forwards;
+}
+
+@keyframes salirAgujero {
+
+    0% {
+        bottom: 20px;
+        transform: translateX(-50%) scale(0);
+    }
+
+    60% {
+        bottom: 65px;
+        transform: translateX(-50%) scale(0.7);
+    }
+
+    100% {
+        bottom: 110px;
+        transform: translateX(-50%) scale(1);
+    }
+
+}
+
+/* ANIMACIÓN GAME OVER */
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+/* ============================== */
+/* NIVEL 2 Y SIGUIENTES: VIOLETA */
+/* ============================== */
+
+body.nivel-dos {
+    background: #10091f;
+}
+
+body.nivel-dos h1 {
+    color: #c28aff;
+
+    text-shadow: 0 0 15px #a879ff;
+}
+
+body.nivel-dos canvas {
+    border-color: #c28aff;
+
+    box-shadow:
+        0 0 20px #8a35cc,
+        0 0 35px #6325a8;
+}
+
+body.nivel-dos .controles h2,
+body.nivel-dos .panel-informacion h2 {
+    color: #c28aff;
+    text-shadow: 0 0 10px #a879ff;
+}
+
+body.nivel-dos button {
+    color: #c28aff;
+    border-color: #a879ff;
+    background: #291640;
+}
+
+body.nivel-dos button:hover {
+    background: #c28aff;
+    color: #10091f;
+
+    box-shadow: 0 0 15px #a879ff;
+}
+
+body.nivel-dos .agujero {
+    border-color: #c28aff;
+    box-shadow: 0 0 15px #a879ff;
+}
+
+body.nivel-dos .transicion-nivel h2 {
+    color: #c28aff;
+    text-shadow: 0 0 15px #a879ff;
+}
+
+/* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .panel-inferior {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .controles {
+        width: 100%;
+    }
+
+    .panel-informacion {
+        width: 100%;
+    }
+
+    .informacion {
+        font-size: 14px;
+    }
+
+    button {
+        padding: 10px 15px;
+    }
+
+}

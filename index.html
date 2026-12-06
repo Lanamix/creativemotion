@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEON MAZE</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <h1>NEON MAZE</h1>
+
+        <p class="descripcion">
+            ¡Ayuda al ratoncito a escapar del laberinto!
+            Recoge monedas y evita a los gatos.
+        </p>
+
+        <!-- ÁREA DEL JUEGO -->
+
+        <div class="zona-juego">
+
+            <canvas id="juego" width="672" height="480"></canvas>
+
+            <!-- GAME OVER -->
+
+            <div id="pantallaGameOver"
+                 class="pantalla-game-over"
+                 hidden>
+
+                <div class="contenido-game-over">
+
+                    <h2>GAME OVER</h2>
+
+                    <p id="mensajeGameOver">
+                        ¡Los gatos atraparon al ratoncito!
+                    </p>
+
+                    <button id="volverJugar">
+                        VOLVER A JUGAR
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- TRANSICIÓN ENTRE NIVELES -->
+
+            <div id="transicionNivel"
+                 class="transicion-nivel"
+                 hidden>
+
+                <div class="agujero"></div>
+
+                <div id="ratonTransicion"
+                     class="raton-transicion">
+                    🐭
+                </div>
+
+                <h2 id="textoTransicion">
+                    NUEVO NIVEL
+                </h2>
+
+            </div>
+
+        </div>
+
+        <!-- PANEL INFERIOR -->
+
+        <div class="panel-inferior">
+
+            <!-- CONTROLES A LA IZQUIERDA -->
+
+            <div class="controles">
+
+                <h2>CONTROLES</h2>
+
+                <button id="iniciar">
+                    Iniciar juego
+                </button>
+
+                <button id="reiniciar">
+                    Reiniciar
+                </button>
+
+                <button id="siguiente" hidden>
+                    Siguiente nivel
+                </button>
+
+            </div>
+
+            <!-- INFORMACIÓN A LA DERECHA -->
+
+            <div class="panel-informacion">
+
+                <h2>ESTADÍSTICAS</h2>
+
+                <div class="informacion">
+
+                    <span id="puntos">Puntos: 0</span>
+
+                    <span id="vidas">Vidas: 3</span>
+
+                    <span id="nivel">Nivel: 1</span>
+
+                    <span id="temporizador">Tiempo: 60 s</span>
+
+                </div>
+
+                <div class="informacion secundaria">
+
+                    <span id="monedas">Monedas: 0/10</span>
+
+                    <span id="estado">
+                        ¡Encuentra la salida!
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="instrucciones">
+            Utiliza las flechas del teclado o W-A-S-D para mover al ratón.
+        </p>
+
+    </main>
+
+    <script src="juego.js"></script>
+
+</body>
+</html>
